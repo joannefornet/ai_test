@@ -1,0 +1,27 @@
+# 1. ベースモデルの指定 (7BクラスのGGUFファイルを指定)
+# ※お手持ちのQwen2.5-7B-Instruct等のGGUFファイル名に書き換えてください
+FROM ./qwen2.5-7b-instruct-q4_k_m.gguf
+
+# 2. Qwen2.5/VL シリーズ共通の ChatML テンプレート
+# これが正しく設定されていないと、AIが自分の役割を勘違いして暴走します
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+# 3. 推論の安定化パラメータ (ループ防止と6GB VRAMへの最適化)
+# repeat_penalty: 1.1〜1.2程度。ループ（illegal連呼等）を物理的に抑制します
+PARAMETER repeat_penalty 1.15
+# temperature: 0.7程度がAITuberらしい自然な回答になります
+PARAMETER temperature 0.7
+# num_ctx: 記憶の長さを調整。VRAM 6GBなら4096程度が安全圏です
+PARAMETER num_ctx 4096
+
+# 4. 停止トークンの厳格化
+# これにより、AIが勝手に一人二役を始めたり、無意味な単語を生成し続けるのを防ぎます
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER stop "<|end_of_text|>"

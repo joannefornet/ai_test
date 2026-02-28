@@ -1,0 +1,6 @@
+# メインモデルとVisionプロジェクターの両方を読み込む
+FROM ./Step3-VL-10B-Q4_K_M.gguf
+ADAPTER ./mmproj-Step3-VL-10b-F16.gguf
+
+PARAMETER temperature 0.7
+PARAMETER num_ctx 4096

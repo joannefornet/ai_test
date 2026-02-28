@@ -1,0 +1,23 @@
+# Orchestration & LLM
+langgraph
+langchain
+langchain-community
+
+# Memory / Vector DB
+chromadb
+
+# Vision Input
+mss
+opencv-python
+
+# Audio Input
+faster-whisper
+SpeechRecognition
+PyAudio
+
+# Chat Input
+pytchat
+
+# Output & Utils
+requests
+python-dotenv

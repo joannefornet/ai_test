@@ -1,0 +1,81 @@
+# =========================
+# Python & 仮想環境
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 仮想環境ディレクトリ（一般的な名前）
+.env_venv/
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# =========================
+# データ & データベース (最重要)
+# =========================
+# ChromaDBの実データや、ファインチューニング用の生ログは
+# 容量が巨大になり、かつプライベートな会話を含むためGitには含めません。
+/data/
+*.sqlite3
+*.db
+
+# =========================
+# 機密情報 & 設定ファイル
+# =========================
+# APIキーなどを直書きしたファイルがGitHub等に漏れるのを防ぎます。
+.env
+.env.*
+.env.local
+*.pem
+# config内の個人的な設定を上書きするファイルを作った場合用
+config/local_settings.py
+
+# =========================
+# AIモデルデータ (安全対策)
+# =========================
+# 万が一、モデル本体をプロジェクトフォルダ内にダウンロードしてしまった場合、
+# Gitがフリーズするのを防ぐための記述です。
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# =========================
+# エディタ & OS関連
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Mac OS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini

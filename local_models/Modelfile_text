@@ -1,0 +1,25 @@
+# 1. ベースモデルの指定
+FROM ./Step3-VL-10B-Q4_K_M.gguf
+
+# 2. 強力なループ防止設定を追加
+# repeat_penalty: 1.1〜1.5程度。高いほど同じ言葉を繰り返さなくなります。
+PARAMETER repeat_penalty 1.3
+# temperature: 少し下げて（0.4〜0.5）決定論的な出力を促します。
+PARAMETER temperature 0.4
+# top_p: 確率の低い単語を切り捨てます。
+PARAMETER top_p 0.8
+PARAMETER num_ctx 4096
+
+# 3. Qwen2/STEP3-VL 専用の ChatML テンプレートを厳格に指定
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+# 4. ストップトークンの設定（これがないと延々と喋り続けます）
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER stop "<|end_of_text|>"
